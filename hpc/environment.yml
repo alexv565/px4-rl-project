@@ -9,9 +9,11 @@ dependencies:
   - numpy
   - pandas
   - matplotlib
-  - gym==0.26.2
+  # (no gym here anymore)
+
   - pip:
-      - stable-baselines3==2.3.0
       - torch
+      - stable-baselines3==2.3.0
+      - gym==0.26.2
       - tensorboard
       - tqdm
