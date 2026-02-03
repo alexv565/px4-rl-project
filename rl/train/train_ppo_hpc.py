@@ -5,8 +5,11 @@ from rl.envs.sim_drone_env import SimDroneEnv
 
 
 def make_env(target_altitude: float = 5.0, max_episode_steps: int = 250):
-    env = SimDroneEnv(target_altitude=target_altitude,
-                      max_episode_steps=max_episode_steps)
+    env = SimDroneEnv(
+        target_altitude=target_altitude,
+        max_episode_steps=max_episode_steps,
+    )
+    env = Monitor(env)
     return env
 
 
@@ -34,7 +37,7 @@ def main():
         "MlpPolicy",
         train_env,
         verbose=1,
-        tensorboard_log="./tb_logs_hpc/",
+        tensorboard_log="./tb_logs_hpc/drone",
         n_steps=2048,
         batch_size=64,
         gamma=0.99,
