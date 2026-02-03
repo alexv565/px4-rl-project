@@ -81,8 +81,10 @@ def load_drone_backbone(drone_path: str, target_model: PPO) -> None:
     # Load with strict=False so missing keys (if any) are tolerated
     target_model.policy.mlp_extractor.load_state_dict(ugv_mlp, strict=False)
 
-    print("[TL] Partial backbone transfer complete (hidden layers copied, "
-          "input layer left UGV-specific).")
+    print(
+        "[TL] Partial backbone transfer complete (hidden layers copied, "
+        "input layer left UGV-specific)."
+    )
 
 
 def main():
